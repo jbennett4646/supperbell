@@ -3,8 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Wordmark } from "@/components/Logo";
-import { getKitchenVendors } from "@/lib/staff";
-import { SignOutButton } from "./SignOutButton";
+import { getKitchenVendors, requireStaff } from "@/lib/staff";
+import { SignOutButton } from "@/components/SignOutButton";
 
 export const metadata: Metadata = { title: "Kitchen · Supper Bell" };
 
@@ -23,7 +23,9 @@ export default function KitchenHome() {
 
 async function VendorPicker() {
   const vendors = await getKitchenVendors();
-  if (vendors.length === 1) redirect(`/kitchen/${vendors[0].id}`);
+  const { supabase } = await requireStaff();
+  const { data: isAdmin } = await supabase.rpc("is_admin");
+  if (vendors.length === 1 && !isAdmin) redirect(`/kitchen/${vendors[0].id}`);
 
   return (
     <>
@@ -48,7 +50,14 @@ async function VendorPicker() {
           ))}
         </ul>
       )}
-      <SignOutButton />
+      <div className="flex flex-wrap gap-3">
+        {isAdmin && (
+          <Link href="/admin" className="flex min-h-11 items-center rounded-full border-2 border-barn px-5 font-semibold">
+            Admin setup
+          </Link>
+        )}
+        <SignOutButton />
+      </div>
     </>
   );
 }

@@ -17,7 +17,8 @@ The approved designs live in `design/`. Project rules for Claude Code live in
   orders with Ready, Picked up, No-show, Undo and a pause switch.
 - [x] **Step 4: Wait times and notifications.** Live wait times, a live
   order page, and the "your order's up" bell (Web Push, sound, vibration).
-- [ ] Step 5: Admin setup and printable QR codes
+- [x] **Step 5: Admin setup and printable QR codes.** Events, vendors,
+  menus, kitchen logins, and print-ready QR signs.
 
 ## One-time setup
 
@@ -147,9 +148,9 @@ menu shows each vendor's current wait, too.
 
 ## Trying the kitchen screen
 
-Open <http://localhost:3000/kitchen> and sign in with one of the sample
+Open <http://localhost:3000/kitchen> (or <http://localhost:3000/login>) and sign in with one of the sample
 logins. They're listed near the bottom of `supabase/seed.sql` (local
-development only; real accounts get created in step 5):
+development only; real ones are made on the admin screens):
 
 - **kitchen@bramble.test** runs Bramble Creek Kitchen
 - **kitchen@ciderhouse.test** runs The Cider House
@@ -171,6 +172,62 @@ The dot next to **Live** turns rust-colored and says "Reconnecting…" if the
 screen loses its live connection. It keeps checking every 20 seconds either
 way, and catches up as soon as the signal comes back. Where the browser
 allows it, the screen also stays awake while it's open.
+
+## Setting up an event (admin)
+
+Sign in at <http://localhost:3000/admin> as **admin@supperbell.test**. From
+there:
+
+1. **New event:** give it a name (and optionally where and when).
+2. **Add a vendor:** a name, a short description, and an average prep time.
+   Wait times are based on the prep time, so a rough guess is fine and you
+   can change it any time.
+3. On the vendor's page, **add menu items** (name, price, optional
+   description). Each item has **Mark sold out** and **Delete** buttons.
+   Deleting is safe: past orders keep the item's name and price.
+4. Still on the vendor's page, **add a kitchen login**: an email and a
+   password to share with the vendor. They sign in at `/login` and go
+   straight to their kitchen screen. If the email already has a login (say,
+   for another vendor), leave the password blank and it just gets access to
+   this kitchen too.
+5. Back on the event page, **Print QR signs**.
+
+Web addresses (`/e/fall-festival` and so on) are made from the names when
+you create things and never change after that, so printed codes keep
+working even if you rename an event or vendor.
+
+### Printing QR signs
+
+Pick which code (the whole event, or one vendor) and which sign:
+
+| Sign | Size |
+|---|---|
+| Counter sign | 18 × 24 in |
+| Table tent | 5 × 7 in |
+| Truck decal | 8 × 8 in |
+| Event banner | 3 × 6 ft |
+
+**Print or save as PDF** sets the paper size for you. For anything bigger
+than letter paper, choose "Save as PDF" in the print window and send the PDF
+to a print shop. **Download just the QR code** gives a plain QR code you can
+drop into your own designs.
+
+The codes point at the address the app is running on. While you're testing
+on this computer that's `localhost`, which phones can't reach, and the page
+warns you. Don't print signs for real until the app is online and
+`SITE_URL` is set in `.env.local`. Always scan one with your phone before
+printing a batch.
+
+### Making an admin
+
+Nobody can sign themselves up. To make the first admin on a fresh database
+(or a new admin later), run:
+
+```bash
+npm run create-admin -- you@example.com
+```
+
+It asks for a password. It uses whichever database `.env.local` points to.
 
 ## Looking at the data
 
@@ -208,7 +265,7 @@ npm run db:stop
 | `kitchen_staff` | Logins that run a vendor's kitchen screen. |
 
 Staff sign in with an email and password. Nobody can sign themselves up;
-accounts are created by an admin (step 5).
+accounts are created by an admin on the vendor's admin page.
 
 Guests never log in. They can read menus, but they can't read anyone's order
 or phone number. Orders are only visible to that vendor's kitchen and to

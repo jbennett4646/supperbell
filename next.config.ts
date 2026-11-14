@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // (e.g. 192.168.1.20:3000). Development only.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   cacheComponents: true,
+  async redirects() {
+    // The sign-in page used to live here.
+    return [{ source: "/kitchen/login", destination: "/login", permanent: true }];
+  },
   async headers() {
     return [
       {

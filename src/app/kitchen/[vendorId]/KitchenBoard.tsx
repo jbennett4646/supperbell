@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { signOut } from "../actions";
+import { signOut } from "@/app/login/actions";
 import { createStaffBrowserClient } from "@/lib/supabase/browser";
 import { updateOrderStatus } from "./actions";
 

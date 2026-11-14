@@ -1,9 +1,12 @@
 "use client";
 
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
-import { signIn } from "../actions";
+import { signIn } from "./actions";
 
 export function LoginForm() {
+  const router = useRouter();
+  const next = useSearchParams().get("next") ?? "/kitchen";
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -17,8 +20,10 @@ export function LoginForm() {
         const result = await signIn(
           String(form.get("email") ?? ""),
           String(form.get("password") ?? ""),
+          next,
         );
-        if (result?.error) setError(result.error);
+        if (result.error) setError(result.error);
+        else if (result.redirectTo) router.push(result.redirectTo);
       } catch {
         setError("Couldn't reach Supper Bell. Check your signal and try again.");
       }

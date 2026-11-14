@@ -5,15 +5,17 @@ Not part of the MVP. Kept here so they don't get built by accident.
 - **Marketing home page.** Build the full page from `design/home-page.html`.
   Decide where "Request a pilot" submissions go (a database table, or just an
   email link).
+- **Reorder menu items and vendors.** Today they show in the order they
+  were added.
+- **Archive old events and vendors.** There's no delete for them yet, on
+  purpose: deleting would also delete their order history.
+- **Reset a kitchen login's password** from the admin screens.
 - **Multiple organizers.** Right now every admin can manage every event,
   which is fine for one pilot farm. Event-wide use with many organizers
   would need events owned by an organization.
 - **Kitchen sold-out toggle.** Let the kitchen mark an item sold out
   mid-rush, not only the admin.
 - **SMS notifications** (Twilio) behind the notification interface.
-- **Reserved vendor addresses.** A vendor with the web address `checkout`
-  would clash with the checkout page. The admin screens (step 5) should
-  refuse it.
 - **Abuse limits on ordering.** Anyone can send orders with made-up phone
   numbers. Consider a per-device or per-IP rate limit if that becomes a
   problem.

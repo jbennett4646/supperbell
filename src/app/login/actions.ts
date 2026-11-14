@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createStaffClient } from "@/lib/supabase/server";
 
-export async function signIn(email: string, password: string) {
+export async function signIn(email: string, password: string, next = "/kitchen") {
   const supabase = await createStaffClient();
   const { error } = await supabase.auth.signInWithPassword({
     email: String(email).trim(),
@@ -17,11 +17,14 @@ export async function signIn(email: string, password: string) {
           : "That email and password don't match. Ask your organizer if you're stuck.",
     };
   }
-  redirect("/kitchen");
+  // Only ever send people somewhere on this site. The browser does the
+  // navigating (see ActionForm for why).
+  const target = String(next);
+  return { redirectTo: target.startsWith("/") && !target.startsWith("//") ? target : "/kitchen" };
 }
 
 export async function signOut() {
   const supabase = await createStaffClient();
   await supabase.auth.signOut();
-  redirect("/kitchen/login");
+  redirect("/login");
 }

@@ -1,8 +1,8 @@
 "use server";
 
-import { headers } from "next/headers";
 import { after } from "next/server";
 import { notifyOrderReady } from "@/lib/notify";
+import { siteUrl } from "@/lib/site-url";
 import { createStaffClient } from "@/lib/supabase/server";
 
 const STATUSES = ["placed", "ready", "picked_up", "no_show"] as const;
@@ -24,9 +24,9 @@ export async function updateOrderStatus(
   if (error) return { error: error.message };
 
   if (status === "ready" && previous === "placed") {
-    const origin = (await headers()).get("origin") ?? "http://localhost:3000";
+    const site = await siteUrl();
     // Send after replying, so the kitchen's tap isn't held up by push services.
-    after(() => notifyOrderReady(String(orderId), origin));
+    after(() => notifyOrderReady(String(orderId), site));
   }
   return {};
 }

@@ -24,3 +24,26 @@ body {
 a:hover {
   color: var(--color-rust);
 }
+
+/* Printing QR signs: each sign gets its own paper size, edge to edge. */
+@page sign-counter { size: 18in 24in; margin: 0; }
+@page sign-tent { size: 5in 7in; margin: 0; }
+@page sign-truck { size: 8in 8in; margin: 0; }
+@page sign-banner { size: 72in 36in; margin: 0; }
+
+@media print {
+  body {
+    background: none;
+  }
+  .sign-frame {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sign-page-counter { page: sign-counter; width: 18in !important; height: 24in; }
+  .sign-page-tent { page: sign-tent; width: 5in !important; height: 7in; }
+  .sign-page-truck { page: sign-truck; width: 8in !important; height: 8in; }
+  .sign-page-banner { page: sign-banner; width: 72in !important; height: 36in; }
+  .sign-inner {
+    transform: scale(var(--print-scale)) !important;
+  }
+}
