@@ -67,3 +67,39 @@ insert into public.order_items (order_id, menu_item_id, name, price_cents, quant
   ('00000000-0000-4000-8000-000000010002', '00000000-0000-4000-8000-000000001001', 'Pulled pork sandwich', 1100, 1),
   ('00000000-0000-4000-8000-000000010003', '00000000-0000-4000-8000-000000002001', 'Apple cider donuts (half dozen)', 800, 1),
   ('00000000-0000-4000-8000-000000010003', '00000000-0000-4000-8000-000000002002', 'Hot spiced cider', 400, 2);
+
+-- Sample staff logins (local development only). All three use the password
+-- harvest-days-local
+--   admin@supperbell.test    admin: sets up events, vendors and menus
+--   kitchen@bramble.test     runs Bramble Creek Kitchen's screen
+--   kitchen@ciderhouse.test  runs The Cider House's screen
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, email_change, email_change_token_new, recovery_token
+)
+select
+  '00000000-0000-0000-0000-000000000000', u.id, 'authenticated', 'authenticated',
+  u.email, extensions.crypt('harvest-days-local', extensions.gen_salt('bf')), now(),
+  '{"provider":"email","providers":["email"]}', '{}', now(), now(),
+  '', '', '', ''
+from (values
+  ('00000000-0000-4000-8000-00000000a001'::uuid, 'admin@supperbell.test'),
+  ('00000000-0000-4000-8000-00000000a002'::uuid, 'kitchen@bramble.test'),
+  ('00000000-0000-4000-8000-00000000a003'::uuid, 'kitchen@ciderhouse.test')
+) as u (id, email);
+
+insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+select gen_random_uuid(), u.id, u.id::text,
+       jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true),
+       'email', now(), now(), now()
+from auth.users u
+where u.id in ('00000000-0000-4000-8000-00000000a001',
+               '00000000-0000-4000-8000-00000000a002',
+               '00000000-0000-4000-8000-00000000a003');
+
+insert into public.admins (user_id) values ('00000000-0000-4000-8000-00000000a001');
+
+insert into public.kitchen_staff (user_id, vendor_id) values
+  ('00000000-0000-4000-8000-00000000a002', '00000000-0000-4000-8000-000000000101'),
+  ('00000000-0000-4000-8000-00000000a003', '00000000-0000-4000-8000-000000000102');

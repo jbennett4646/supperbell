@@ -13,7 +13,8 @@ The approved designs live in `design/`. Project rules for Claude Code live in
   and a sample farm event with two vendors.
 - [x] **Step 2: Guest ordering.** Menu, cart, checkout and an order status
   page.
-- [ ] Step 3: Kitchen screen
+- [x] **Step 3: Kitchen screen.** Staff sign-in and a live list of open
+  orders with Ready, Picked up, No-show, Undo and a pause switch.
 - [ ] Step 4: Wait times and notifications
 - [ ] Step 5: Admin setup and printable QR codes
 
@@ -104,9 +105,35 @@ Things to try:
    already have 2 open orders. That's the no-show protection.
 4. The peach hand pie is sold out, so it has no Add button.
 
-The kitchen screen comes in step 3. Until then you can mark an order ready in
-Studio: open the **orders** table, change an order's `status` to `ready`, then
-tap **Check for updates** on the guest's page.
+For now the guest taps **Check for updates** to see when their order is
+ready. Live updates and the ring come in step 4.
+
+## Trying the kitchen screen
+
+Open <http://localhost:3000/kitchen> and sign in with one of the sample
+logins. They're listed near the bottom of `supabase/seed.sql` (local
+development only; real accounts get created in step 5):
+
+- **kitchen@bramble.test** runs Bramble Creek Kitchen
+- **kitchen@ciderhouse.test** runs The Cider House
+- **admin@supperbell.test** can pick either kitchen
+
+Things to try:
+
+1. Open the kitchen screen on your computer and a menu on your phone. Place
+   an order on the phone: it pops up on the kitchen screen within a second or
+   two, with no refresh.
+2. Tap **Ready**. The order moves to "Waiting for pickup", and a bar at the
+   bottom offers **Undo** for a few seconds in case of a mis-tap.
+3. Tap **Picked up** or **No-show** to clear it off the screen.
+4. Tap **Pause ordering**. Reload the menu on your phone: that vendor shows
+   "Not taking orders" and its Add buttons are greyed out. Tap **Resume
+   ordering** to turn it back on.
+
+The dot next to **Live** turns rust-colored and says "Reconnecting…" if the
+screen loses its live connection. It keeps checking every 20 seconds either
+way, and catches up as soon as the signal comes back. Where the browser
+allows it, the screen also stays awake while it's open.
 
 ## Looking at the data
 
@@ -143,6 +170,9 @@ npm run db:stop
 | `admins` | Logins that can set up events, vendors and menus. |
 | `kitchen_staff` | Logins that run a vendor's kitchen screen. |
 
+Staff sign in with an email and password. Nobody can sign themselves up;
+accounts are created by an admin (step 5).
+
 Guests never log in. They can read menus, but they can't read anyone's order
 or phone number. Orders are only visible to that vendor's kitchen and to
 admins.
@@ -152,6 +182,10 @@ checks everything in one go: the items are on the menu, nothing is sold out,
 the vendor isn't paused, and the phone number has room under the 2-open-order
 limit. The guest's status page uses a long random order ID in its address, so
 only the phone that placed the order can find it.
+
+Kitchen buttons go through two more functions, `set_order_status` and
+`set_vendor_paused`, which check that the person signed in works that
+vendor's kitchen. Each kitchen only ever receives its own orders.
 
 Database changes live in `supabase/migrations/`. The sample data is in
 `supabase/seed.sql`.

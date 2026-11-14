@@ -21,3 +21,7 @@ Not part of the MVP. Kept here so they don't get built by accident.
   they tap again, they could place the same order twice (the 2-open-order
   limit caps the damage). A one-time submission ID would prevent it.
 - **Remember the guest.** Pre-fill first name and phone on the next order.
+- **New-order chime on the kitchen screen.** A short sound when an order
+  lands, for kitchens that aren't watching the screen.
+- **Kitchen sign-in without email.** A short PIN per vendor might be faster
+  for teenage helpers on a borrowed tablet.

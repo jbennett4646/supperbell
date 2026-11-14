@@ -178,6 +178,12 @@ isOneToOne: false
 "place_orders":
 { Args: { "p_event_id": string,"p_guest_name": string,"p_items": Json,"p_phone": string }; Returns: Json
                            },
+"set_order_status":
+{ Args: { "p_order_id": string,"p_status": Database["public"]['Enums']["order_status"] }; Returns: undefined
+                           },
+"set_vendor_paused":
+{ Args: { "p_paused": boolean,"p_vendor_id": string }; Returns: undefined
+                           },
 "works_vendor":
 { Args: { "p_vendor_id": string }; Returns: boolean
                            }
