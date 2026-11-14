@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supper Bell counter sign</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 864px; height: 1152px; box-sizing: border-box; background: #1F3A2E; color: #F6EFD9; font-family: 'Work Sans', system-ui, sans-serif; padding: 64px 72px; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center">
+<div style="display: flex; align-items: center; gap: 16px">
+<svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#F6EFD9"></circle><path d="M18 17 H46" stroke="#1F3A2E" stroke-width="3" stroke-linecap="round" fill="none"></path><path d="M32 17 V21" stroke="#1F3A2E" stroke-width="3" stroke-linecap="round"></path><path d="M24 26 C24 20.5 40 20.5 40 26 L41.5 39 C42 42 44.5 43.5 46 45 H18 C19.5 43.5 22 42 22.5 39 Z" fill="#C8902F"></path><circle cx="32" cy="49.5" r="3.5" fill="#C8902F"></circle></svg>
+<span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 48px; letter-spacing: -0.01em">Supper Bell</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 112px; line-height: 0.98; letter-spacing: -0.02em; color: #E6BC62">Skip the line.</h1>
+<p style="margin: 0; font-size: 34px; font-weight: 500">Scan to order from [VENDOR OR EVENT NAME]</p>
+</div>
+<div style="background: #F6EFD9; border-radius: 32px; padding: 32px">
+<div role="img" aria-label="Sample QR code" style="width: 400px; height: 400px; display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); grid-template-rows: repeat(25, minmax(0, 1fr))">
+<sc-for list="{{cells}}" as="cell" hint-placeholder-count="625">
+<div style="background: {{cell.bg}}"></div>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: auto">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 40px; color: #E6BC62">1</span><span style="font-size: 24px; font-weight: 600">Scan</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 40px; color: #E6BC62">2</span><span style="font-size: 24px; font-weight: 600">Order &amp; go play</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 40px; color: #E6BC62">3</span><span style="font-size: 24px; font-weight: 600">Hear the bell, pay at pickup</span></div>
+</div>
+<p style="margin: 0; font-size: 22px; color: #DCE3D8">No app to download · Pay at the window</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":864,"height":1152}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var n = 25, dark = '#1F3A2E', light = 'transparent', cells = [];
+    function finder(r, c) {
+      var corners = [[0, 0], [0, n - 7], [n - 7, 0]];
+      for (var i = 0; i < corners.length; i++) {
+        var lr = r - corners[i][0], lc = c - corners[i][1];
+        if (lr >= -1 && lr <= 7 && lc >= -1 && lc <= 7) {
+          if (lr < 0 || lr > 6 || lc < 0 || lc > 6) return 0;
+          return (lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4)) ? 1 : 0;
+        }
+      }
+      return -1;
+    }
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        var f = finder(r, c), on;
+        if (f >= 0) on = f === 1;
+        else on = ((r * 37 + c * 91 + r * c * 13 + 7) % 11) < 5;
+        cells.push({ bg: on ? dark : light });
+      }
+    }
+    return { cells: cells };
+  }
+}
+</script>
+</body>
+</html>

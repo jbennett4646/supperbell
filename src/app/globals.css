@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Brand tokens. See CLAUDE.md. Usage: bg-cream, text-barn, border-line, etc. */
+@theme {
+  --color-barn: #1f3a2e;
+  --color-cream: #f6efd9;
+  --color-warm: #fffdf6;
+  --color-brass: #c8902f;
+  --color-brass-light: #e6bc62;
+  --color-rust: #9a3b1e;
+  --color-muted: #33493e;
+  --color-muted-light: #5a6b62;
+  --color-line: #e4dcc4;
+
+  --font-sans: var(--font-work-sans), system-ui, sans-serif;
+  --font-slab: var(--font-zilla-slab), Georgia, serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-barn);
+}
+
+a:hover {
+  color: var(--color-rust);
+}
