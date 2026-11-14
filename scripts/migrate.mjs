@@ -18,8 +18,10 @@ if (process.env.VERCEL_ENV !== "production" || !url) {
 // Supabase's pooler uses a certificate Node doesn't know, so connect over
 // encrypted TLS without checking it against public authorities. (A local
 // test database has no TLS at all.)
-const connectionString = url.replace(/[?&]sslmode=[^&]*/, "");
-const local = /@(localhost|127\.0\.0\.1)[:/]/.test(connectionString);
+const parsed = new URL(url);
+parsed.searchParams.delete("sslmode"); // We set TLS options ourselves below.
+const connectionString = parsed.toString();
+const local = ["localhost", "127.0.0.1"].includes(parsed.hostname);
 const client = new pg.Client({
   connectionString,
   ssl: local ? false : { rejectUnauthorized: false },
