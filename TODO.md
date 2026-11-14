@@ -11,3 +11,13 @@ Not part of the MVP. Kept here so they don't get built by accident.
 - **Kitchen sold-out toggle.** Let the kitchen mark an item sold out
   mid-rush, not only the admin.
 - **SMS notifications** (Twilio) behind the notification interface.
+- **Reserved vendor addresses.** A vendor with the web address `checkout`
+  would clash with the checkout page. The admin screens (step 5) should
+  refuse it.
+- **Abuse limits on ordering.** Anyone can send orders with made-up phone
+  numbers. Consider a per-device or per-IP rate limit if that becomes a
+  problem.
+- **Retry safety.** If a guest's signal drops right after they tap Send, and
+  they tap again, they could place the same order twice (the 2-open-order
+  limit caps the damage). A one-time submission ID would prevent it.
+- **Remember the guest.** Pre-fill first name and phone on the next order.

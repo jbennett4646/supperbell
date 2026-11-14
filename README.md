@@ -11,7 +11,8 @@ The approved designs live in `design/`. Project rules for Claude Code live in
 
 - [x] **Step 1: Data model and sample data.** Database tables, access rules,
   and a sample farm event with two vendors.
-- [ ] Step 2: Guest ordering
+- [x] **Step 2: Guest ordering.** Menu, cart, checkout and an order status
+  page.
 - [ ] Step 3: Kitchen screen
 - [ ] Step 4: Wait times and notifications
 - [ ] Step 5: Admin setup and printable QR codes
@@ -63,7 +64,7 @@ npm install
 
 ## Running it
 
-Start the database. The first run downloads a few gigabytes and takes several
+Start Docker if it isn't running, then start the database. The first run downloads a few gigabytes and takes several
 minutes; after that it starts in seconds:
 
 ```bash
@@ -81,6 +82,31 @@ npm run dev
 ```
 
 Then open <http://localhost:3000>.
+
+## Trying the guest side
+
+With the database and app both running, open these on your computer, or on
+your phone if it's on the same Wi-Fi (swap `localhost` for your computer's
+local address, e.g. `192.168.1.20:3000`):
+
+- **Every vendor (the event QR code):**
+  <http://localhost:3000/e/bramble-creek-harvest-days>
+- **One vendor (a vendor's own QR code):**
+  <http://localhost:3000/e/bramble-creek-harvest-days/cider-house>
+
+Things to try:
+
+1. Add a few items from both vendors. The bar at the bottom shows your total.
+2. Tap **Review order**, enter any first name and a phone number like
+   `404-555-0150`, and tap **Send my order**. You get two order numbers, one
+   per kitchen.
+3. Go back and order once more with the same phone number. You're told you
+   already have 2 open orders. That's the no-show protection.
+4. The peach hand pie is sold out, so it has no Add button.
+
+The kitchen screen comes in step 3. Until then you can mark an order ready in
+Studio: open the **orders** table, change an order's `status` to `ready`, then
+tap **Check for updates** on the guest's page.
 
 ## Looking at the data
 
@@ -120,6 +146,12 @@ npm run db:stop
 Guests never log in. They can read menus, but they can't read anyone's order
 or phone number. Orders are only visible to that vendor's kitchen and to
 admins.
+
+Guests place orders through a database function (`place_orders`) that
+checks everything in one go: the items are on the menu, nothing is sold out,
+the vendor isn't paused, and the phone number has room under the 2-open-order
+limit. The guest's status page uses a long random order ID in its address, so
+only the phone that placed the order can find it.
 
 Database changes live in `supabase/migrations/`. The sample data is in
 `supabase/seed.sql`.
