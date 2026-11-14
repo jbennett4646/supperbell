@@ -20,7 +20,28 @@ The approved designs live in `design/`. Project rules for Claude Code live in
 - [x] **Step 5: Admin setup and printable QR codes.** Events, vendors,
   menus, kitchen logins, and print-ready QR signs.
 
-## One-time setup
+## The live site
+
+Supper Bell runs at **https://supperbell.vercel.app**:
+
+- **Code:** GitHub, `jbennett4646/supperbell`. Every push to `main` makes
+  Vercel rebuild and publish the site, usually in a minute or two.
+- **Website:** Vercel, project `supperbell`.
+- **Database:** Supabase, created from Vercel's **Storage** tab. Open it from
+  there ("Open in Supabase"); it isn't under your regular Supabase login.
+
+Database changes in `supabase/migrations/` are applied automatically during
+each production build (`scripts/migrate.mjs`), so the database always
+matches the code. Preview builds don't touch the database.
+
+The live site's settings (database details, notification keys, `SITE_URL`)
+are in Vercel under **Settings → Environment Variables**. The database ones
+were added by Vercel's Supabase connection.
+
+**First-time setup:** on a brand-new database, open `/setup` on the live
+site to make the first admin login. It stops working once an admin exists.
+
+## One-time setup (running it on your computer)
 
 You need three things on your computer: **Node.js**, **Docker**, and this
 project's packages. Run each command in a terminal opened in this folder.
