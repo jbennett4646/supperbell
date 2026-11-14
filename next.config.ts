@@ -5,6 +5,19 @@ const nextConfig: NextConfig = {
   // (e.g. 192.168.1.20:3000). Development only.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   cacheComponents: true,
+  async headers() {
+    return [
+      {
+        // Always fetch the newest service worker, and keep it to this site.
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

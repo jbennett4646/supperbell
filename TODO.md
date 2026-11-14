@@ -25,3 +25,7 @@ Not part of the MVP. Kept here so they don't get built by accident.
   lands, for kitchens that aren't watching the screen.
 - **Kitchen sign-in without email.** A short PIN per vendor might be faster
   for teenage helpers on a borrowed tablet.
+- **Send a reminder ring.** If an order sits at "ready" for 5+ minutes,
+  ring again before a no-show.
+- **Wait time that counts down.** Today it's (orders ahead + 1) × prep time;
+  it could also subtract how long the order has already been cooking.

@@ -143,6 +143,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"id": string,"order_id": string,"p256dh": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"order_id": string,"p256dh": string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"order_id"?: string,"p256dh"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_subscriptions_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"vendors": {
                   Row: {
                     "avg_prep_minutes": number,"created_at": string,"description": string | null,"event_id": string,"id": string,"is_paused": boolean,"name": string,"slug": string,"sort_order": number
@@ -172,14 +192,22 @@ isOneToOne: false
             "get_guest_order":
 { Args: { "p_order_id": string }; Returns: Json
                            },
+"get_vendor_waits":
+{ Args: { "p_event_id": string }; Returns: {
+              "vendor_id": string,"wait_minutes": number
+            }[]
+                           },
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "place_orders":
 { Args: { "p_event_id": string,"p_guest_name": string,"p_items": Json,"p_phone": string }; Returns: Json
                            },
+"save_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_order_id": string,"p_p256dh": string }; Returns: undefined
+                           },
 "set_order_status":
-{ Args: { "p_order_id": string,"p_status": Database["public"]['Enums']["order_status"] }; Returns: undefined
+{ Args: { "p_order_id": string,"p_status": Database["public"]['Enums']["order_status"] }; Returns: Database["public"]['Enums']["order_status"]
                            },
 "set_vendor_paused":
 { Args: { "p_paused": boolean,"p_vendor_id": string }; Returns: undefined

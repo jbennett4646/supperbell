@@ -46,6 +46,9 @@ export function MenuView({
             {vendor.description && (
               <p className="mt-1 text-[15px] text-muted">{vendor.description}</p>
             )}
+            {!vendor.is_paused && vendor.wait_minutes !== null && (
+              <p className="mt-2 font-semibold">About {vendor.wait_minutes} min wait right now</p>
+            )}
             {vendor.is_paused && (
               <p className="mt-3 rounded-xl bg-barn px-4 py-3 font-semibold text-cream">
                 Not taking orders for a few minutes. Check back soon.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { signOut } from "../actions";
 import { createStaffBrowserClient } from "@/lib/supabase/browser";
+import { updateOrderStatus } from "./actions";
 
 // The kitchen screen. Built for a tablet or phone propped up mid-rush: big
 // buttons, oldest orders first, and every tap can be undone for a few seconds.
@@ -120,11 +121,13 @@ export function KitchenBoard({
       setUndo(null);
     }
 
-    const { error } = await supabase.rpc("set_order_status", {
-      p_order_id: order.id,
-      p_status: status,
-    });
-    if (error) {
+    let failed = false;
+    try {
+      failed = Boolean((await updateOrderStatus(order.id, status)).error);
+    } catch {
+      failed = true; // Lost signal mid-tap.
+    }
+    if (failed) {
       setError(`Couldn't update #${order.order_number}. Try again.`);
       load();
     }

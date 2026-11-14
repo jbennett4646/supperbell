@@ -15,7 +15,8 @@ The approved designs live in `design/`. Project rules for Claude Code live in
   page.
 - [x] **Step 3: Kitchen screen.** Staff sign-in and a live list of open
   orders with Ready, Picked up, No-show, Undo and a pause switch.
-- [ ] Step 4: Wait times and notifications
+- [x] **Step 4: Wait times and notifications.** Live wait times, a live
+  order page, and the "your order's up" bell (Web Push, sound, vibration).
 - [ ] Step 5: Admin setup and printable QR codes
 
 ## One-time setup
@@ -76,6 +77,14 @@ When it finishes it prints some addresses and keys. Copy `.env.example` to a
 new file named `.env.local` and fill in the values it asks for from that
 output. You can see them again any time with `npm run db:status`.
 
+`.env.local` also needs a pair of notification keys. Make them once with the
+command below and paste the two values into `.env.local`. Keep them forever:
+changing them stops existing notifications from arriving.
+
+```bash
+npx web-push generate-vapid-keys
+```
+
 Start the app:
 
 ```bash
@@ -105,8 +114,36 @@ Things to try:
    already have 2 open orders. That's the no-show protection.
 4. The peach hand pie is sold out, so it has no Add button.
 
-For now the guest taps **Check for updates** to see when their order is
-ready. Live updates and the ring come in step 4.
+The order page updates on its own: the wait time drops as orders ahead of
+yours finish, and the page flips to "Ding! Your order's up" the moment the
+kitchen taps Ready.
+
+## Trying the bell
+
+1. Place an order, then tap **Turn on the bell** on the order page. You'll
+   hear a soft ding so you know what to listen for.
+2. On the kitchen screen, tap **Ready** for that order. The order page rings
+   twice, buzzes (on Android), and the browser tab's title changes.
+3. If your browser asked to allow notifications and you said yes, you also
+   get a notification, even with the page in the background.
+
+How the bell reaches guests:
+
+| Phone | Page open | Phone locked / page closed |
+|---|---|---|
+| Android (Chrome, Samsung) | Sound + buzz | Notification |
+| iPhone in Safari | Sound | Nothing, unless the guest adds the page to their home screen and opens it from there (iOS 16.4+) |
+| iPhone, opened from home screen | Sound | Notification |
+| Desktop Chrome, Edge, Firefox | Sound | Notification |
+
+Notifications only work on secure (`https://`) pages, plus
+`http://localhost`. So they work when you test on this computer, but **not**
+on your phone over Wi-Fi (`http://192.168...`): there you get the sound and
+buzz only. Notifications on phones get tested once the app is online with
+`https://`.
+
+Wait time = (orders ahead of you + 1) × the vendor's average prep time. The
+menu shows each vendor's current wait, too.
 
 ## Trying the kitchen screen
 
@@ -186,6 +223,11 @@ only the phone that placed the order can find it.
 Kitchen buttons go through two more functions, `set_order_status` and
 `set_vendor_paused`, which check that the person signed in works that
 vendor's kitchen. Each kitchen only ever receives its own orders.
+
+Notifications go through `src/lib/notify/`. Each way of reaching a guest is
+a "notifier"; today there's one for Web Push. Adding text messages later
+(e.g. Twilio) means writing one more notifier and adding it to the list in
+`src/lib/notify/index.ts`. Nothing else changes.
 
 Database changes live in `supabase/migrations/`. The sample data is in
 `supabase/seed.sql`.
