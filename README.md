@@ -41,6 +41,9 @@ The live site's settings (database details, notification keys, `SITE_URL`)
 are in Vercel under **Settings → Environment Variables**. The database ones
 were added by Vercel's Supabase connection.
 
+**Pilot requests:** the "Request a pilot" form on the home page saves to
+the `pilot_requests` table. Read them in Supabase's **Table Editor**.
+
 **First-time setup:** on a brand-new database, open `/setup` on the live
 site to make the first admin login. It stops working once an admin exists.
 

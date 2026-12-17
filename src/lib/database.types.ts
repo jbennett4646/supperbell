@@ -37,6 +37,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"pilot_requests": {
+                  Row: {
+                    "created_at": string,"email": string,"id": string,"name": string,"organization": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"email": string,"id"?: string,"name": string,"organization": string
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"id"?: string,"name"?: string,"organization"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"events": {
                   Row: {
                     "created_at": string,"ends_on": string | null,"id": string,"name": string,"next_order_number": number,"slug": string,"starts_on": string | null,"venue": string | null
