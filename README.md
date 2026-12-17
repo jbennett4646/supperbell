@@ -26,7 +26,10 @@ Supper Bell runs at **https://supperbell.vercel.app**:
 
 - **Code:** GitHub, `jbennett4646/supperbell`. Every push to `main` makes
   Vercel rebuild and publish the site, usually in a minute or two.
-- **Website:** Vercel, project `supperbell`.
+- **Website:** Vercel, project `supperbell`, at <https://supperbell.farm>.
+  The domain is registered at Porkbun; its DNS points at Vercel (an `A`
+  record for `supperbell.farm` and a `CNAME` for `www`, using the values
+  Vercel shows under **Settings → Domains**).
 - **Database:** Supabase, created from Vercel's **Storage** tab. Open it from
   there ("Open in Supabase"); it isn't under your regular Supabase login.
 
@@ -37,6 +40,9 @@ matches the code. Preview builds don't touch the database.
 The live site's settings (database details, notification keys, `SITE_URL`)
 are in Vercel under **Settings → Environment Variables**. The database ones
 were added by Vercel's Supabase connection.
+
+**Pilot requests:** the "Request a pilot" form on the home page saves to
+the `pilot_requests` table. Read them in Supabase's **Table Editor**.
 
 **First-time setup:** on a brand-new database, open `/setup` on the live
 site to make the first admin login. It stops working once an admin exists.

@@ -2,9 +2,10 @@
 
 Not part of the MVP. Kept here so they don't get built by accident.
 
-- **Marketing home page.** Build the full page from `design/home-page.html`.
-  Decide where "Request a pilot" submissions go (a database table, or just an
-  email link).
+- **Per-vendor order counts after an event.** The home page promises
+  organizers this; the admin screens don't show it yet.
+- **Pilot requests in the admin screens.** Today they're only visible in the
+  Supabase table editor (table `pilot_requests`).
 - **Reorder menu items and vendors.** Today they show in the order they
   were added.
 - **Archive old events and vendors.** There's no delete for them yet, on
