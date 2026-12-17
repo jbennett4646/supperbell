@@ -23,6 +23,12 @@ const sampleOrders = [
   ["#26 · Rosa", "3 × Kettle corn"],
 ];
 
+const plans = [
+  ["One day", "$75", "per event day", "Festivals and one-off events."],
+  ["One season", "$400", "per season", "Strawberry season or the fall festival."],
+  ["Full year", "$1,000", "per year", "Every season, every kitchen and every truck."],
+];
+
 export default function Home() {
   return (
     <div className="text-lg leading-[1.55]">
@@ -170,21 +176,28 @@ export default function Home() {
             <p className={`${eyebrow} text-rust`}>Pricing</p>
             <h2 className={h2}>Priced like a tool, not a toll.</h2>
             <p className="text-xl text-muted">
-              No per-order fees and no cut of anybody&apos;s sales. Pay once for the event or the season.
+              No per-order fees and no cut of anybody&apos;s sales. One flat price for the day, the season or the year.
             </p>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-7">
-            <div className="flex flex-col gap-3.5 rounded-3xl border border-line bg-warm p-9">
-              <h3 className="font-slab text-[28px] font-bold">Single event</h3>
-              <span className="font-slab text-[44px] font-bold">Ask us</span>
-              <p className="text-muted">One festival weekend, every vendor on the grounds, signs included.</p>
-            </div>
-            <div className="flex flex-col gap-3.5 rounded-3xl border-2 border-barn bg-warm p-9">
-              <h3 className="font-slab text-[28px] font-bold">Full season</h3>
-              <span className="font-slab text-[44px] font-bold">Ask us</span>
-              <p className="text-muted">For farms and venues open every weekend. Spring berries through Christmas trees.</p>
-            </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-7">
+            {plans.map(([name, price, unit, body], i) => (
+              <div
+                key={name}
+                className={`flex flex-col gap-3.5 rounded-3xl bg-warm p-9 ${i === 2 ? "border-2 border-barn" : "border border-line"}`}
+              >
+                <h3 className="font-slab text-[28px] font-bold">{name}</h3>
+                <div className="flex flex-col">
+                  <span className="font-slab text-[44px] font-bold leading-tight">{price}</span>
+                  <span className="text-base text-muted-light">{unit}</span>
+                </div>
+                <p className="text-muted">{body}</p>
+              </div>
+            ))}
           </div>
+          <p className="max-w-[760px] text-muted">
+            Every plan includes setup, menu loading, support, unlimited orders and every kitchen
+            screen. Food trucks pay nothing.
+          </p>
         </section>
 
         <section id="pilot" className="bg-barn text-cream">

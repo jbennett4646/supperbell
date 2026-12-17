@@ -4,8 +4,6 @@ Not part of the MVP. Kept here so they don't get built by accident.
 
 - **Per-vendor order counts after an event.** The home page promises
   organizers this; the admin screens don't show it yet.
-- **Real prices on the home page.** The pricing cards say "Ask us" until
-  prices are decided.
 - **Pilot requests in the admin screens.** Today they're only visible in the
   Supabase table editor (table `pilot_requests`).
 - **Reorder menu items and vendors.** Today they show in the order they
